@@ -69,16 +69,17 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError(f"Dependency requirement for {package} must be a string or null.")
 
 
-def check_python(config: dict[str, Any]) -> CheckResult:
-    current = sys.version_info[:3]
+def check_python(config: dict[str, Any], version: str | None = None) -> CheckResult:
+    version = version or platform.python_version()
+    current = version_tuple(version)
     minimum = config.get("min_python")
     maximum = config.get("max_python")
 
     if minimum and current < version_tuple(str(minimum)):
-        return CheckResult("Python", "fail", f"Python {platform.python_version()} is below minimum {minimum}.")
-    if maximum and current > version_tuple(str(maximum)):
-        return CheckResult("Python", "fail", f"Python {platform.python_version()} is above maximum {maximum}.")
-    return CheckResult("Python", "pass", f"Python {platform.python_version()} is compatible.")
+        return CheckResult("Python", "fail", f"Python {version} is below minimum {minimum}.")
+    if maximum and current[:len(version_tuple(str(maximum)))] > version_tuple(str(maximum)):
+        return CheckResult("Python", "fail", f"Python {version} is above maximum {maximum}.")
+    return CheckResult("Python", "pass", f"Python {version} is compatible.")
 
 
 def check_os(config: dict[str, Any]) -> CheckResult:
@@ -115,11 +116,13 @@ def version_satisfies(installed: str, requirement: str) -> bool:
     return True
 
 
-def check_dependencies(config: dict[str, Any]) -> list[CheckResult]:
+def check_dependencies(config: dict[str, Any], versions: dict[str, str | None] | None = None) -> list[CheckResult]:
     results: list[CheckResult] = []
     for package, requirement in config.get("dependencies", {}).items():
         try:
-            installed = importlib.metadata.version(package)
+            installed = importlib.metadata.version(package) if versions is None else versions.get(package)
+            if installed is None:
+                raise importlib.metadata.PackageNotFoundError(package)
         except importlib.metadata.PackageNotFoundError:
             results.append(CheckResult(package, "fail", f"{package} is not installed."))
             continue
@@ -147,12 +150,19 @@ def calculate_score(checks: list[CheckResult]) -> int:
     return round((total / len(checks)) * 100)
 
 
-def run_checks(config: dict[str, Any] | None = None) -> CompatibilityReport:
+def run_checks(config: dict[str, Any] | None = None, *, host: dict[str, Any] | None = None, host_unavailable: bool = False) -> CompatibilityReport:
     config = config or {}
     validate_config(config)
     env = get_environment()
-    checks = [check_python(config), check_os(config)]
-    checks.extend(check_dependencies(config))
+    if host_unavailable:
+        env["python_version"] = "Not detected"
+        checks = [CheckResult("Python", "warn", "No host Python selected; use --python PATH."), check_os(config)]
+        checks.extend(CheckResult(name, "warn", "Not checked: no host Python selected.") for name in config.get("dependencies", {}))
+    else:
+        if host is not None:
+            env["python_version"] = host["python_version"]
+        checks = [check_python(config, env["python_version"]), check_os(config)]
+        checks.extend(check_dependencies(config, host["dependencies"] if host is not None else None))
     return CompatibilityReport(
         os=env["os"], os_release=env["os_release"], architecture=env["architecture"],
         python_version=env["python_version"], checks=checks, score=calculate_score(checks)

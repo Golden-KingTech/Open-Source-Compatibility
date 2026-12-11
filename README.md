@@ -2,7 +2,11 @@
 
 A lightweight command-line tool for checking whether a project is compatible with the environment it is running in.
 
-**Current release: v0.4.0**
+**Current source version: v0.4.0**
+
+[![Compatibility Tests](https://github.com/Golden-KingTech/Open-Source-Compatibility/actions/workflows/compatibility.yml/badge.svg)](https://github.com/Golden-KingTech/Open-Source-Compatibility/actions/workflows/compatibility.yml) [![Portable executables](https://github.com/Golden-KingTech/Open-Source-Compatibility/actions/workflows/executables.yml/badge.svg)](https://github.com/Golden-KingTech/Open-Source-Compatibility/actions/workflows/executables.yml)
+
+[Project website source](docs/index.html) · [Build artifacts](https://github.com/Golden-KingTech/Open-Source-Compatibility/actions/workflows/executables.yml) · [Releases](https://github.com/Golden-KingTech/Open-Source-Compatibility/releases) · [Distribution guide](docs/DISTRIBUTION.md)
 
 ## Current capabilities
 
@@ -21,6 +25,14 @@ A lightweight command-line tool for checking whether a project is compatible wit
 Open-source projects often work on one machine but fail on another because of operating-system differences, unsupported Python versions, missing dependencies, or project metadata that does not match the current environment.
 
 Open Source Compatibility gives maintainers a small, portable checker they can run locally or in CI to identify those mismatches early and produce useful reports for bug reports and build artifacts.
+
+## Portable builds and report viewer
+
+The build workflow produces standalone CLI archives for Windows x64, Linux x64 and macOS ARM64. Use a successful Actions run or a published tagged release; see the [distribution guide](docs/DISTRIBUTION.md) for checksums, platform limitations and local builds.
+
+The executable checks the host Python selected with `--python PATH` (or discovered on PATH), not its bundled interpreter. If none is available, it reports unverified Python checks as warnings. Metadata discovery is independent of Python availability on the host.
+
+The lightweight project website includes a browser-local JSON report viewer. Generate a report with `osc-check --json`, save it to a file and open it in the viewer. The viewer does not inspect your computer.
 
 ## Installation
 
@@ -69,7 +81,7 @@ Detect common project metadata automatically:
 osc-check --detect-project
 ```
 
-Project detection recognizes `pyproject.toml`, `requirements.txt`, `package.json`, and common Python/Node lockfiles. It extracts basic runtime and dependency information without adding runtime dependencies to the checker.
+Project detection recognizes `pyproject.toml`, `requirements.txt`, `package.json`, and common Python/Node lockfiles. It extracts basic runtime and dependency information without adding runtime dependencies to the checker. Discovery is separate from configured checks; Node.js metadata is detected but Node.js packages are not validated.
 
 Generate a shareable HTML report:
 
@@ -92,6 +104,14 @@ Compatibility checks:
 
 Compatibility score: 100%
 ```
+
+### CI exit codes
+
+- `0`: no failing checks (warnings allowed).
+- `1`: at least one failure, or a warning with `--strict`.
+- `2`: invalid configuration or an operational error.
+
+Combine `--json` and `--html-report PATH` to generate both report formats without contaminating JSON stdout. Use `--python PATH` to inspect an explicit Python environment.
 
 ## Configuration
 
@@ -130,7 +150,7 @@ This repository includes:
 - Security policy
 - Contribution guidelines
 - Issue and pull-request templates
-- Changelog and versioned releases
+- Changelog and versioned source
 - Dependency-light implementation
 
 ## Roadmap
@@ -139,7 +159,7 @@ This repository includes:
 - **v0.2** — Version ranges and richer configuration validation ✓
 - **v0.3** — Project file detection and automated suggestions ✓
 - **v0.4** — HTML compatibility reports ✓
-- **v0.5** — CI-focused reporting and stricter automation behavior
+- **v0.5** — expanded CI-focused reporting and configuration validation
 - **v1.0** — Stable plugin-friendly compatibility framework
 
 ## Contributing
