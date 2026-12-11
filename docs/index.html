@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open Source Compatibility is a lightweight, open-source CLI for reproducible environment checks.">
+<title>Open Source Compatibility · Environment checks that travel</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7f5;--surface:#fff;--ink:#172522;--muted:#53645e;--accent:#17634e;--line:#dce4df;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #18836a;outline-offset:4px}header,main,footer{max-width:1100px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:25px;padding-bottom:25px;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}.mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:white;margin-right:10px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px}.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:46px;align-items:center;padding:76px 0 54px}.eyebrow{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}h1{font-size:clamp(36px,5.5vw,63px);line-height:1.04;letter-spacing:-.055em;margin:15px 0 21px}h2{letter-spacing:-.04em;font-size:30px;line-height:1.2}p{color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn,button{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 17px;border-radius:8px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.terminal{background:#182923;color:#e3f1e8;border-radius:13px;overflow:hidden;box-shadow:0 18px 55px #142b2220}.terminal-head{padding:12px 18px;background:#263b32;color:#b8d0c2;font:12px var(--mono)}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 var(--mono);margin:0;padding:22px}.terminal strong{color:#8ee5b6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:21px}.panel h3{margin:0 0 5px;font-size:18px}.panel p{margin:0;font-size:14px}section{margin:40px 0 60px}.viewer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}.viewer-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.score{font-size:45px;line-height:1;letter-spacing:-.05em;font-weight:750;color:var(--accent)}progress{width:100%;height:10px;accent-color:var(--accent)}.checks{list-style:none;padding:0;margin:18px 0}.checks li{display:grid;grid-template-columns:70px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.status{font:12px var(--mono);font-weight:700}.pass{color:#17634e}.warn{color:#936000}.fail{color:#ad3030}.small{font-size:13px;color:var(--muted)}.install{background:#e8eeea;border-radius:10px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}footer{border-top:1px solid var(--line);padding-top:25px;padding-bottom:35px;font-size:13px;color:var(--muted)}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:25px;padding:42px 0 25px}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}section{margin:32px 0}.viewer{padding:15px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#"><span class="mark" aria-hidden="true">✓</span>Open Source Compatibility</a><nav aria-label="Main"><a href="#features">Features</a><a href="#demo">Report viewer</a><a href="#start">Get started</a><a href="https://github.com/Golden-KingTech/Open-Source-Compatibility">GitHub ↗</a></nav></header>
+<main>
+<div class="hero"><div><div class="eyebrow">Open source · Apache 2.0</div><h1>Know your environment before you debug.</h1><p>Find operating-system, Python and dependency mismatches early. Share reproducible compatibility reports with contributors, maintainers and CI systems.</p><div class="actions"><a class="btn primary" href="#start">Get started</a><a class="btn" href="#demo">Explore a report</a></div></div><div class="terminal"><div class="terminal-head">osc-check · illustrative output</div><pre>$ osc-check --config compatibility.json
+
+OS: Linux 6.8
+Architecture: x86_64
+Python: 3.12.3
+
+<strong>[PASS]</strong> Python: compatible
+<strong>[PASS]</strong> Operating system: supported
+[WARN] example-package: version mismatch
+
+Compatibility score: 83%</pre></div></div>
+<section id="features"><h2>Small tool. Clear results.</h2><div class="grid"><div class="panel"><h3>Environment checks</h3><p>Check OS support, Python version and installed Python package versions with a JSON policy.</p></div><div class="panel"><h3>Project discovery</h3><p>Identify common Python and Node metadata and lockfiles. Node discovery does not validate Node dependencies.</p></div><div class="panel"><h3>Portable reports</h3><p>Use terminal output, JSON for automation or a standalone HTML report for sharing.</p></div></div></section>
+<section id="demo"><h2>Inspect a compatibility report</h2><p>Explore an illustrative report, or open JSON exported by the CLI. Files are processed in your browser; this viewer does not scan your computer or upload files.</p><div class="viewer"><div class="controls"><label for="report">Open report JSON:</label><input type="file" id="report" accept=".json,application/json"><button id="sample" type="button">Load example</button></div><p id="error" role="alert"></p><div id="result" aria-live="polite"><div class="viewer-top"><div><div class="small" id="source">Illustrative example</div><div id="environment"></div></div><div><div class="score" id="score">83%</div><span class="small">Compatibility score</span></div></div><progress id="meter" max="100" value="83" aria-label="Compatibility score"></progress><ul id="checks" class="checks"></ul></div></div></section>
+<section id="start"><h2>Get started</h2><p>Install from source using Python 3.10 or newer. For standalone builds, check GitHub Actions or tagged releases once available.</p><pre class="install" id="commands">git clone https://github.com/Golden-KingTech/Open-Source-Compatibility.git
+cd Open-Source-Compatibility
+python -m pip install .
+osc-check --config examples/sample-config.json --json</pre><div class="actions"><button id="copy" type="button">Copy commands</button><a class="btn" href="https://github.com/Golden-KingTech/Open-Source-Compatibility/releases">Releases</a><a class="btn" href="https://github.com/Golden-KingTech/Open-Source-Compatibility/actions">Build artifacts</a></div><p class="small">Compatibility checks are advisory, not a guarantee that an application will run. The score summarizes only the configured checks.</p></section>
+</main><footer>Open Source Compatibility · <a href="https://github.com/Golden-KingTech/Open-Source-Compatibility/blob/main/LICENSE">Apache-2.0</a> · <a href="https://github.com/Golden-KingTech/Open-Source-Compatibility/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/Golden-KingTech/Open-Source-Compatibility/issues">Report an issue</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sample={os:"Linux",os_release:"6.8",architecture:"x86_64",python_version:"3.12.3",score:83,checks:[{name:"Python",status:"pass",message:"Python 3.12.3 is compatible."},{name:"Operating system",status:"pass",message:"Linux is supported."},{name:"example-package",status:"warn",message:"Installed 1.0; requirement is >=2.0."}]};
+function render(r,source){
+ if(!r||!Number.isFinite(r.score)||r.score<0||r.score>100||!Array.isArray(r.checks)||r.checks.length>10000||!["os","os_release","architecture","python_version"].every(k=>typeof r[k]==="string")||!r.checks.every(c=>c&&typeof c.name==="string"&&typeof c.message==="string"&&["pass","warn","fail"].includes(c.status)))throw Error("This is not a supported osc-check compatibility report.");
+ $("source").textContent=source;$("environment").textContent=r.os+" "+r.os_release+" · "+r.architecture+" · Python "+r.python_version;$("score").textContent=r.score+"%";$("meter").value=r.score;$("checks").replaceChildren();
+ for(const c of r.checks){const li=document.createElement("li"),s=document.createElement("span"),d=document.createElement("div"),n=document.createElement("strong"),m=document.createElement("div");s.className="status "+c.status;s.textContent=c.status.toUpperCase();n.textContent=c.name;m.textContent=c.message;d.append(n,m);li.append(s,d);$("checks").append(li)}$("error").textContent="";
+}
+$("sample").addEventListener("click",()=>{$("report").value="";render(sample,"Illustrative example")});
+$("report").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2*1024*1024)throw Error("Please select a report smaller than 2 MB.");render(JSON.parse(await f.text()),"Local report: "+f.name)}catch(err){$("error").textContent=err.message+" The previous report remains visible."}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("commands").textContent);$("copy").textContent="Copied"}catch{$("copy").textContent="Select and copy the commands above"}});
+render(sample,"Illustrative example");
+</script>
+</body>
+</html>

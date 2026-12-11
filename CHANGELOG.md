@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented here.
 
+## [Unreleased]
+
+- Portable executable build workflow and SHA-256 archives for Windows, Linux and macOS ARM64.
+- Static project website with local JSON report viewer.
+- Explicit host interpreter selection and warnings when no host Python is available.
+- Strict exit status, CLI version flag and clean combined JSON/HTML output.
+- Corrected Python maximum minor-version handling and added regression tests.
+
 ## [0.4.0] - 2026-09-30
 
 ### Added
